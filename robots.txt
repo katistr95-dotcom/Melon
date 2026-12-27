@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://Сергей Истратов.github.io/melon/sitemap.xml
