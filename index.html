@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Melon Sandbox — Новогодний портал</title>
+<style>
+body{margin:0;font-family:sans-serif;background:linear-gradient(180deg,#081421,#0d2224);color:#eef9ff;line-height:1.4;overflow-x:hidden}
+header{background:radial-gradient(circle at top,#163847,#091722);border-bottom:2px solid #4dd0e1;padding:15px 10px;text-align:center;position:relative;z-index:2}
+.garland{letter-spacing:4px;font-size:.8rem;color:#ffd54f}
+h1{color:#80deea;margin:4px 0;font-size:1.7rem;text-shadow:0 0 10px rgba(128,222,234,.5)}
+h2{border-left:4px solid #ff5252;padding-left:9px;margin:15px 0 8px;font-size:1.05rem}
+.wrap{max-width:850px;margin:0 auto;padding:10px;position:relative;z-index:2}
+.card{background:rgba(18,38,48,.92);border:1px solid #264d5e;border-radius:10px;padding:10px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.pic{width:44px;height:44px;margin:0 auto 5px;display:block;border-radius:8px;border:2px solid #4dd0e1;background:#081421}
+.c{text-align:center}
+.tag{background:#ff5252;color:#fff;font-size:.68rem;font-weight:bold;padding:2px 5px;border-radius:4px;margin-right:4px}
+.sm{background:#39ff14;color:#000}
+.btn{display:inline-block;background:#39ff14;color:#000;font-weight:bold;padding:7px 12px;border-radius:8px;text-decoration:none;margin:4px 3px 0;font-size:.8rem;border:none;cursor:pointer}
+.lnk{color:#80deea;font-size:.78rem;text-decoration:none;display:inline-block;margin-top:3px}
+.m{color:#a8c7d4;font-size:.79rem}
+.tm{background:#0b1d29;border:1px solid #4dd0e1;border-radius:8px;padding:6px 12px;display:inline-block;margin:6px 0;font-weight:bold;color:#ffd54f;font-size:.88rem}
+.sn{position:fixed;top:-10px;color:#fff;pointer-events:none;z-index:1;animation:fl linear infinite}
+@keyframes fl{to{transform:translateY(105vh)}}
+footer{text-align:center;padding:14px;color:#a8c7d4;font-size:.75rem;border-top:1px solid #264d5e;margin-top:15px}
+.unofficial{font-family:'Comic Sans MS','Segoe Print',cursive;font-weight:bold;text-decoration:underline;color:#ff2a2a;font-size:1.35rem;margin-top:8px;letter-spacing:1px}
+</style>
+</head>
+<body>
+<header>
+<div class="garland">* * * С НАСТУПАЮЩИМ 2027 ГОДОМ * * *</div>
+<h1>MELON SANDBOX</h1>
+<p class="m">Аватарки, персонажи, достижения, видео и обновления</p>
+<div><span class="tm" id="tm">Загрузка...</span></div>
+<button class="btn" id="mb" onclick="togM()">Включить новогоднюю музыку</button>
+</header>
+<div class="wrap">
+<h2>Видео: 10 малых каналов и 4 крупных</h2>
+<div class="grid" id="vg"></div>
+<h2>Аватарки, персонажи и предметы</h2>
+<div class="grid">
+<div class="card c"><svg class="pic" viewBox="0 0 16 16"><rect width="16" height="16" fill="#1b3b24"/><rect x="4" y="3" width="8" height="10" fill="#4caf50"/><rect x="6" y="6" width="1" height="1" fill="#000"/><rect x="9" y="6" width="1" height="1" fill="#000"/></svg><strong>2021 • Классика</strong><p class="m">Первая иконка Melon Playground</p></div>
+<div class="card c"><svg class="pic" viewBox="0 0 16 16"><rect width="16" height="16" fill="#2b1810"/><rect x="4" y="3" width="8" height="10" fill="#ff9800"/><rect x="5" y="1" width="6" height="2" fill="#ff5252"/><rect x="6" y="6" width="1" height="1" fill="#000"/><rect x="9" y="6" width="1" height="1" fill="#000"/></svg><strong>2022–2026 • Зима</strong><p class="m">Новогодние иконки и ветка 40.54</p></div>
+<div class="card c"><svg class="pic" viewBox="0 0 16 16"><rect x="5" y="2" width="6" height="12" fill="#fdd835"/><rect x="6" y="4" width="1" height="1" fill="#000"/><rect x="9" y="4" width="1" height="1" fill="#000"/></svg><strong>Персонажи</strong><p class="m">Арбуз, Тыква, Кукуруза, Яблоко, Робот</p></div>
+<div class="card c"><svg class="pic" viewBox="0 0 16 16"><rect x="7" y="2" width="2" height="9" fill="#80deea"/><rect x="6" y="5" width="4" height="4" fill="#e0f7fa"/></svg><strong>Предметы</strong><p class="m">Наносборщик, Снежкомёт, шприцы</p></div>
+</div>
+<h2>Секретные достижения (39 шт.)</h2>
+<div class="grid">
+<div class="card"><strong>New Species (40.54)</strong><p class="m">Фрукт + крылья в Наносборщике (птица) или коралл + крылья (рыбка).</p></div>
+<div class="card"><strong>It's Popcorn Time!</strong><p class="m">Подожги живую Кукурузу, чтобы она взорвалась попкорном.</p></div>
+<div class="card"><strong>Tea Party!</strong><p class="m">Разбей 19 коробок чая в воде на карте Pool.</p></div>
+<div class="card"><strong>Hypothermia</strong><p class="m">Сильно нагрей персонажа, а затем заморозь его.</p></div>
+<div class="card"><strong>Losing Power</strong><p class="m">Вколи по очереди: Бессмертие → Вирус → Регенерация.</p></div>
+<div class="card"><strong>Parent Mode</strong><p class="m">Отключи в настройках кровь (Gore), декали, блум и виньетку.</p></div>
+</div>
+<h2>История всех обновлений</h2>
+<div class="card">
+<p><span class="tag">40.54</span><strong>Зимний апдейт (Декабрь 2026):</strong> Наносборщик, птицы и рыбы, карта Ice Lake, физика снега, снегоход, ледяной бластер, снежкомёт и антидот.</p>
+<p style="margin-top:5px"><span class="tag">40.0–40.5</span><strong>Ветка 40.x:</strong> Новые достижения, улучшение физики машин и обновлённая Мастерская.</p>
+<p style="margin-top:5px"><span class="tag">27.0–39.4</span><strong>Эпоха Мастерской:</strong> Магазин модов, подводные локации, новые шприцы и голосование.</p>
+<p style="margin-top:5px"><span class="tag">15.0–26.5</span><strong>Ребрендинг:</strong> Смена названия на Melon Sandbox, редактор модов, Робот, Кактус и провода.</p>
+<p style="margin-top:5px"><span class="tag">0.1–14.5</span><strong>Классика (2021–2023):</strong> Запуск от TwentySeven, первые карты, Арбуз, Тыква и базовое оружие.</p>
+</div>
+<h2>О компании и скачивание</h2>
+<div class="card">
+<p><strong>Разработчики:</strong> Создана студией <strong>TwentySeven</strong> в 2021 году, издаётся <strong>Playducky.com</strong> на движке Unity.</p>
+<a class="btn" href="https://google.com" target="_blank">Google Play</a>
+<a class="btn" style="background:#264d5e;color:#fff" href="https://apple.com" target="_blank">App Store</a>
+</div>
+</div>
+<footer>
+<div>Новогодний портал Melon Sandbox и Playducky • С наступающим 2027 годом!</div>
+<div class="unofficial">САЙТ НЕ ОФИЦИАЛЬНЫЙ</div>
+</footer>
+<script>
+const V=[
+["Малый","просто_чел","СЕКРЕТНАЯ ПТИЦА и НОВОЕ ДОСТИЖЕНИЕ в 40.54!","просто_чел Melon Sandbox 40.54"],
+["Малый","Мелон Секрет","Секретные птицы и рыбки в Наносборщике 40.54","Melon Sandbox 40.54 наносборщик"],
+["Малый","Ста Гоша","Полный разбор 40.54: пингвины, санки, антидот","Ста Гоша Melon Sandbox 40.54"],
+["Малый","CACTUS Melon Sandbox","Снегоход, карта Ice Lake и физика снега","CACTUS Melon Sandbox 40.54"],
+["Малый","Melon Arbusik","Секреты ледяной карты Ice Lake","Melon Sandbox Ice Lake секреты"],
+["Малый","MeloDonK","Летсплей и тесты новых пушек","MeloDonK Melon Sandbox"],
+["Малый","Melon Play TV","Краткий обзор на 40.54 и транспорт","Melon Sandbox 40.54 обзор"],
+["Малый","Pixel Melon","Крафты в Наносборщике 40.54","Melon Sandbox 40.54 все крафты"],
+["Малый","Fruktoviy Bro","Эксперименты со снежкомётом","Melon Sandbox снежкомет 40.54"],
+["Малый","Melon Крафтер","Постройки на зимней карте","Melon Sandbox постройки 40.54"],
+["Официал","Melon Sandbox Official","Официальные трейлеры от разработчиков","@melon_sandboxofficial"],
+["Крупный","Melonfonk","Обзоры обновлений, секреты и мифы","@melonfonk"],
+["Крупный","Мр. Тыковка","Челленджи, бункеры и моды","@mr.poumpkin"],
+["Крупный","Melon Ded","Популярные подборки по Melon Sandbox","Melon Ded Melon Sandbox"]
+];
+const vg=document.getElementById('vg');
+const base=['https:','','https://youtube.com',''].join('/');
+V.forEach(v=>{
+const q=v[3];
+const u=q.indexOf('@')===0?(base+q):(base+'results?search_query='+encodeURIComponent(q));
+vg.innerHTML+='<div class="card"><span class="tag '+(v[0]=='Малый'?'sm':'')+'">'+v[0]+'</span><strong>'+v[1]+'</strong><p class="m" style="margin-top:3px">'+v[2]+'</p><a class="lnk" href="'+u+'" target="_blank">Смотреть →</a></div>';
+});
+for(let j=0;j<16;j++){
+const s=document.createElement('div');s.className='sn';s.textContent='*';
+s.style.left=Math.random()*100+'vw';s.style.fontSize=(Math.random()*10+10)+'px';
+s.style.opacity=.6;s.style.animationDuration=(Math.random()*5+5)+'s';
+document.body.appendChild(s);
+}
+function tk(){
+const d=new Date(2027,0,1).getTime()-Date.now(),te=document.getElementById('tm');
+if(d<=0){te.textContent='С Новым 2027 Годом!';return;}
+te.textContent='До 2027 года: '+Math.floor(d/864e5)+'д '+Math.floor(d/36e5)%24+'ч '+Math.floor(d/6e4)%60+'м '+Math.floor(d/1e3)%60+'с';
+}
+tk();setInterval(tk,1000);
+let ac=null,pl=false,ti=null;
+const nt=[330,330,330,0,330,330,330,0,330,392,261,293,330,0,349,349,349,349,349,330,330,330,330,293,293,330,293,0,392];
+function togM(){
+const b=document.getElementById('mb');
+if(pl){pl=false;clearInterval(ti);b.textContent='Включить новогоднюю музыку';return;}
+if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();
+pl=true;b.textContent='Выключить музыку';let k=0;
+ti=setInterval(()=>{
+const f=nt[k++%nt.length];
+if(f>0){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.08,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.25);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.26);}
+},280);
+}
+</script>
+</body>
+</html>
